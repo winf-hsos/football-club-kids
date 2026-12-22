@@ -137,3 +137,4 @@ Vereinfachungen: Die Karten-Spieler sind generiert; Preise, Chancen und Wertunge
 - **Ultimate Team:** Die Halbzeitlänge (1–15 Minuten) lässt sich jetzt direkt auf dem Startbildschirm der Liga einstellen.
 - **Ultimate Team:** Spiele lassen sich auch simulieren (Knopf „Simulieren“ neben „Spielen“; Ergebnis aus den Mannschaftsstärken, abwechslungsreich von 0:0 bis 5:1); es zählt wie ein gespieltes Spiel (Punkte, Münzen, Auf-/Abstieg).
 - **Ultimate Team Packs:** neue Packs im Shop: Jumbo (12 Karten), Torwart, Abwehr, Mittelfeld, Sturm, Talente (bis 21 Jahre) und Spezial (garantiert eine Spezialkarte).
+- **Spieler (Details 2):** kleinere, tiefer sitzende Augen mit Lidern, rundere Schultern mit Trapezmuskel, Hände mit Daumen und Fingern, kräftigere Hauttöne.

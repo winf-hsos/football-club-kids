@@ -544,7 +544,7 @@
     const shorts = isGK ? kit.gkShorts : kit.shorts, socks = isGK ? kit.gk : kit.socks;
     const pattern = isGK || ref ? 'solid' : (kit.pattern || 'solid');
     // warm up the skin a little (flat greys look dead under the stadium light) and derive shadow / lip / blush tones
-    const skin = (() => { const k = col(look.skin), l = k.r * 0.3 + k.g * 0.59 + k.b * 0.11; return '#' + new THREE.Color(Math.min(1, l + (k.r - l) * 1.5 + 0.05), Math.max(0, l + (k.g - l) * 1.1 + 0.02), Math.max(0, l + (k.b - l) * 0.7)).getHexString(); })();
+    const skin = (() => { const k = col(look.skin), l = k.r * 0.3 + k.g * 0.59 + k.b * 0.11; return '#' + new THREE.Color(Math.min(1, l + (k.r - l) * 2.0 + 0.06), Math.max(0, l + (k.g - l) * 1.2 + 0.015), Math.max(0, l + (k.b - l) * 0.55)).getHexString(); })();
     const skinD = shade(skin, 0.82), trim = shade(A, 0.62), lip = mixCol(skin, '#b0494a', 0.45).getStyle(), socket = shade(skin, 0.7);
     const sleeveCol = kit.pattern === 'sleeves' && !isGK ? Bc : A;
     const glove = '#e9edf5';
@@ -558,6 +558,7 @@
     const chest = [R(0.98, 0.135, 0.205), R(1.08, 0.138, 0.225), R(1.2, 0.142, 0.25), R(1.32, 0.146, 0.275), R(1.42, 0.14, 0.285), R(1.48, 0.12, 0.26), R(1.515, 0.075, 0.1)];
     gb.tube(chest, N, (i, j) => torsoColor(pattern, A, Bc, j, Math.min(2, Math.floor(i * 3 / (chest.length - 1))), N), 'top');
     // collar and neck
+    gb.tube([R(1.455, 0.1, 0.235), R(1.49, 0.085, 0.15), R(1.52, 0.07, 0.085)], 12, (i) => (i < 2 ? A : trim), null); // sloping shoulders (trapezius) into the collar
     gb.tube([R(1.49, 0.078, 0.09), R(1.527, 0.072, 0.08)], 10, trim, null);
     gb.sphere(0.07, 1.47, 0, 0.03, 0.045, 0.05, 8, 6, skin); // V-neck opening (skin of the chest)
     gb.tube([R(0.74, 0.141, 0.201), R(0.77, 0.142, 0.203)], 14, shade(shorts, 0.7), null); // shorts hem
@@ -580,12 +581,14 @@
       gb.sphere(-0.01, hy - 0.02, d * 0.178, 0.04, 0.055, 0.02, 8, 6, skinD); // ears
       const ez = d * 0.07;
       gb.sphere(0.15, hy + 0.03, ez, 0.018, 0.03, 0.04, 8, 6, shade(skin, 0.85)); // eye socket (soft shadow)
-      gb.sphere(0.168, hy + 0.025, ez, 0.022, 0.026, 0.034, 8, 6, '#f6f6f6'); // eye white
-      gb.sphere(0.186, hy + 0.025, ez, 0.012, 0.018, 0.018, 6, 5, look.f && look.f.eye ? look.f.eye : '#3b2a1a'); // iris
-      gb.sphere(0.193, hy + 0.025, ez, 0.006, 0.01, 0.01, 6, 4, '#0c0f16'); // pupil
+      gb.sphere(0.165, hy + 0.025, ez, 0.017, 0.02, 0.029, 8, 6, '#f1efe9'); // eye white (small and set into the face)
+      gb.sphere(0.178, hy + 0.024, ez, 0.01, 0.015, 0.015, 6, 5, look.f && look.f.eye ? look.f.eye : '#3b2a1a'); // iris
+      gb.sphere(0.184, hy + 0.024, ez, 0.005, 0.008, 0.008, 6, 4, '#0c0f16'); // pupil
+      gb.sphere(0.168, hy + 0.043, ez, 0.021, 0.011, 0.034, 8, 5, skin); // upper eyelid (covers the top of the eye)
+      gb.sphere(0.166, hy + 0.006, ez, 0.018, 0.006, 0.03, 8, 4, shade(skin, 0.93)); // lower lid
       gb.bar([0.176, hy + 0.075, ez - d * 0.032], [0.18, hy + 0.082, ez + d * 0.03], 0.0095, shade(look.hair, 0.8)); // brow
     });
-    gb.sphere(0.2, hy - 0.025, 0, 0.026, 0.04, 0.022, 8, 6, shade(skin, 0.94)); // nose
+    gb.sphere(0.196, hy - 0.03, 0, 0.02, 0.035, 0.018, 8, 6, shade(skin, 0.96)); // nose
     gb.bar([0.168, hy - 0.092, -0.035], [0.17, hy - 0.092, 0.035], 0.005, shade(skin, 0.5)); // mouth line
     gb.bar([0.17, hy - 0.083, -0.03], [0.172, hy - 0.083, 0.03], 0.007, lip); gb.bar([0.169, hy - 0.101, -0.026], [0.171, hy - 0.101, 0.026], 0.008, lip); // lips
     [-1, 1].forEach((d) => gb.sphere(0.198, hy - 0.048, d * 0.016, 0.01, 0.008, 0.01, 5, 4, shade(skin, 0.6))); // nostrils
@@ -601,13 +604,14 @@
     [[B.ARM_L, B.FORE_L, -1], [B.ARM_R, B.FORE_R, 1]].forEach((a) => {
       const z = a[2] * 0.31;
       gb.bone = a[0];
-      gb.sphere(0, 1.47, z, 0.075, 0.07, 0.075, 10, 8, sleeveCol);
+      gb.sphere(0, 1.465, z, 0.092, 0.085, 0.092, 12, 9, sleeveCol); // rounded deltoid
       gb.tube([R(1.17, 0.052, 0.052, 0, z), R(1.3, 0.062, 0.062, 0, z), R(1.43, 0.072, 0.072, 0, z), R(1.48, 0.07, 0.07, 0, z)], 10, sleeveCol, 'top');
       gb.tube([R(1.165, 0.054, 0.054, 0, z), R(1.185, 0.054, 0.054, 0, z)], 10, trim, null); // cuff
       gb.bone = a[1];
       if (gkSleeve) gb.tube([R(0.9, 0.046, 0.046, 0, z), R(1.0, 0.054, 0.054, 0, z), R(1.17, 0.052, 0.052, 0, z)], 10, A, null);
       else gb.tube([R(0.9, 0.044, 0.044, 0, z), R(1.0, 0.054, 0.054, 0, z), R(1.17, 0.05, 0.05, 0, z)], 10, skin, null);
-      gb.sphere(0.005, 0.85, z, gkSleeve ? 0.085 : 0.048, gkSleeve ? 0.085 : 0.062, gkSleeve ? 0.078 : 0.04, 10, 8, gkSleeve ? glove : skin); // hand / glove (big keeper gloves)
+      gb.sphere(0.005, 0.85, z, gkSleeve ? 0.085 : 0.044, gkSleeve ? 0.085 : 0.066, gkSleeve ? 0.078 : 0.036, 10, 8, gkSleeve ? glove : skin); // hand / glove (big keeper gloves)
+      if (!gkSleeve) { gb.sphere(0.035, 0.87, z - a[2] * 0.0, 0.016, 0.03, 0.014, 6, 5, shade(skin, 0.96)); gb.sphere(0.0, 0.8, z, 0.036, 0.03, 0.03, 7, 5, skin); } // thumb and fingers
       if (gkSleeve) {
         gb.tube([R(0.93, 0.056, 0.056, 0, z), R(0.97, 0.058, 0.058, 0, z)], 10, '#1b1f29', null); // glove wrist band
         [-0.03, 0, 0.03].forEach((d) => gb.bar([0.05, 0.8, z + d - 0.0], [0.07, 0.76, z + d], 0.012, '#c9d0dc')); // finger ridges
