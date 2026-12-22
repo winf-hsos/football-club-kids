@@ -49,7 +49,7 @@ python3 test/<name>.py [m]    # Browser-Tests (Playwright), "m" = Handy-Variante
 - **Spielstände:** `Career.pack()`/`unpack()` serialisieren in JSON (Autosave + 5 Slots + Textexport). Neue Karrierefelder müssen dort mitlaufen und mit alten Spielständen kompatibel sein (Default setzen, wenn Feld fehlt).
 
 ### Welt-Daten erweitern
-Neues Land/Liga: `data/world_N.json` (Format wie die vorhandenen, Beispiel `data/EXAMPLE.json`; Felder u. a. `cc`, `names`, `uefa`, `cup`, Ligen mit Vereinen inkl. Rating, Stadion, Farben), prüfen mit `node test/validate_world.js data/world_N.json`, dann `node tools/merge_world.js`, `node build.js`, `node test/world_sim.js 5`. Namensgruppe des Landes in `js/names.js` (`COUNTRY_NAMES`) eintragen. Vereinsnamen/Ligen sind eine **Näherung an die Saison 2026/27**, Stärken sind eigene Schätzungen.
+Neues Land/Liga: `data/world_N.json` (Format wie die vorhandenen, Beispiel `data/EXAMPLE.json`; Felder u. a. `cc`, `names`, `uefa`, `cup`, Ligen mit Vereinen inkl. Rating, Stadion, Farben), prüfen mit `node test/validate_world.js data/world_N.json`, dann `node tools/merge_world.js`, `node build.js`, `node test/world_sim.js 5`. Namensgruppe des Landes in `js/names.js` (`COUNTRY_NAMES`) eintragen. Vereinsnamen/Ligen sind eine **Näherung an die Saison 2026/27**, Stärken sind eigene Schätzungen. **Regel:** In der Welt bleiben nur Ligen, in denen jeder Verein ein echtes Logo in `js/logodata.js` hat (Stand: Dez. 2026; Länder/Ligen mit Lücken wurden entfernt). Neue Ligen nur aufnehmen, wenn alle Logos vorhanden sind.
 
 ## Tests (was prüft was)
 
