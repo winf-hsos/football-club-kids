@@ -56,7 +56,7 @@ Deutsch/Englisch, Profile Kids/Normal.
 Vereinsnamen sind reiner Text; Wappen, Trikots und Spieler (Namen, Aussehen) werden generiert.
 
 ## Inhalt Stufe 2 – Welt & Karriere
-- **Welt**: 53 Länder, rund 2.100 Vereine. Alle Ligen bis zur dritten Stufe (Deutschland zusätzlich die fünf Regionalligen, Österreich die Regionalligen), dazu die MLS. Vereinsnamen sind echt (reiner Text), Wappen/Trikots/Spieler sind generiert. Daten: `data/world_*.json` (Saison 2026/27, recherchiert; Stärken sind eigene Schätzungen).
+- **Welt**: 49 Länder, rund 1.430 Vereine. Es gibt nur noch Ligen, in denen **jeder** Verein ein echtes Logo hat (Malta, Andorra, Montenegro, Albanien, Georgien und viele untere Ligen wurden deshalb entfernt; Deutschland hat zusätzlich die Regionalligen), dazu die MLS. Vereinsnamen sind echt (reiner Text), Wappen/Trikots/Spieler sind generiert. Daten: `data/world_*.json` (Saison 2026/27, recherchiert; Stärken sind eigene Schätzungen).
 - **Wettbewerbe**: Ligen mit Hin-/Rückrunde, Landespokal je Land (Einzelspiele mit Verlängerung/Elfmeterschießen, Finale auf neutralem Platz), Champions League, Europa League und Conference League (36er Ligaphase mit 8 Spielen, Playoffs, Achtelfinale bis Finale mit Hin-/Rückspielen).
 - **Saisonwechsel**: Auf- und Abstieg in jedem Land (auch mit mehreren Staffeln), Europa-Qualifikation nach Länderwertung, Stärken verändern sich leicht von Jahr zu Jahr.
 - **Karriere**: Verein aus der ganzen Welt wählen, jedes Spiel selbst spielen oder simulieren, Tabellen/Torschützen/Spielplan/Pokalbaum/Europapokal/Weltansicht/Historie, Autosave und 5 Speicherplätze (+ Export als Text).
