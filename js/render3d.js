@@ -264,7 +264,7 @@
 
   // ---------------------------------------------------------------- environment (time of day x weather)
   const TOD = {
-    day: { sky: '#6fb4ff', hor: '#d4e8ff', hemiS: '#dcecff', hemiG: '#6d8a58', hemiI: 0.56, sun: '#fff3dc', sunI: 0.62, dir: [0.4, 1, -0.3], stand: 1, flood: 0 },
+    day: { sky: '#6fb4ff', hor: '#d4e8ff', hemiS: '#f2f1ee', hemiG: '#86845f', hemiI: 0.54, sun: '#fff0d6', sunI: 0.7, dir: [0.4, 1, -0.3], stand: 1, flood: 0 },
     evening: { sky: '#3a3470', hor: '#ff9d60', hemiS: '#ffd2aa', hemiG: '#5a4a52', hemiI: 0.56, sun: '#ffa868', sunI: 0.92, dir: [-1.15, 0.55, -0.4], stand: 0.85, flood: 0.4 },
     night: { sky: '#060b20', hor: '#1d2e58', hemiS: '#8aa0d4', hemiG: '#1a2434', hemiI: 0.5, sun: '#ecf3ff', sunI: 0.9, dir: [0.18, 1, 0.12], stand: 0.55, flood: 1 },
   };
@@ -1413,9 +1413,9 @@
         const P3 = CAMP[mode] || CAMP.tv;
         fov = P3.fov;
         const th = Math.tan(fov * DEG / 2), pitch = P3.pitch * DEG;
-        const vw = ({ far: 88, mid: 64, near: 48 }[this.zoom] || 64) * P3.k * this.zmS;
+        const vw = (aspect >= 1.2 ? { far: 78, mid: 54, near: 42 } : { far: 88, mid: 64, near: 48 })[this.zoom] || (aspect >= 1.2 ? 54 : 64) * P3.k * this.zmS;
         let d = (vw / 2) / (th * aspect);
-        const dH = (66 * P3.k * this.zmS / 2) * Math.sin(pitch) / th;
+        const dH = ((aspect >= 1.2 ? 58 : 66) * P3.k * this.zmS / 2) * Math.sin(pitch) / th;
         d = Math.max(14, Math.min(d, dH));
         const halfW = d * th * aspect, halfD = (d * th) / Math.sin(pitch);
         const mx = 10, minX = halfW - mx, maxX = L + mx - halfW, minY = halfD - mx, maxY = W + mx - halfD;
