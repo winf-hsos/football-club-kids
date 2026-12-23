@@ -53,7 +53,7 @@ Neues Land/Liga: `data/world_N.json` (Format wie die vorhandenen, Beispiel `data
 
 ## Tests (was prüft was)
 
-Node (schnell, ohne Browser; alle in `npm test`): `world_sim` (Mehrjahressimulation), `comp_sim`, `mgr_sim`/`mgr_edge` (Manager), `cards_sim`, `own_sim` (eigene Vereine), `pro_sim` + `pro_req` (Profikarriere, Wechselwunsch), `tourney_sim`, `ab_test` (Fähigkeiten), `names_test`, `i18n_check`. Weitere Hilfsskripte: `pass_stat.js`/`pass_human.js` (Passgenauigkeit), `lock_test.js`, `setpieces.js`, `stress.js`.
+Node (schnell, ohne Browser; alle in `npm test`): `world_sim` (Mehrjahressimulation), `comp_sim`, `mgr_sim`/`mgr_edge` (Manager), `cards_sim`, `own_sim` (eigene Vereine), `pro_sim` + `pro_req` (Profikarriere, Wechselwunsch), `tourney_sim`, `ab_test` (Fähigkeiten), `names_test`, `i18n_check`. `smoke_ui.js` (Browser-Rauchtest mit Node-Playwright, läuft als eigener CI-Job `smoke`: Bildschirme auf Desktop- und Handybreite, je ein 2D- und 3D-Spiel; nicht in `npm test`, weil Playwright keine Projekt-Abhängigkeit ist). Weitere Hilfsskripte: `pass_stat.js`/`pass_human.js` (Passgenauigkeit), `lock_test.js`, `setpieces.js`, `stress.js`.
 
 Browser/Playwright (langsam, jeweils einzeln starten; ganze Reihe dauert > 1 Stunde): `browser0..20.py` (Menüs, Modi, Karriere), `touch1..3.py` (Touch, emuliert), `tpad_*.py` (Gamepad-Navigation), `t3d_*.py` (3D-Ansicht, Software-WebGL), `cps_shots.py` (Vereinsauswahl), `style_shots.py <tag> [mix|f22|f24|f27]` (Screenshots der Design-Stile), `pro_req_ui.py [m]` (Wechselwunsch Profikarriere).
 Nach Änderungen an Home/Menüs: `tpad_menus.py` und `browser*.py`, die `.mitem` anklicken; nach Änderungen am Spielfeld/HUD: `style_shots.py` ansehen.
