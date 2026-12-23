@@ -37,6 +37,26 @@
     'lu.hint': 'Tap a player, then a spot or a bench player to swap', 'lu.avg': 'Average {v}', 'lu.title': 'Line-up', 'lu.fit0': 'natural position', 'lu.fit1': 'other position in the same line', 'lu.fit2': 'out of position', 'lu.sub.hint': 'Tap a player on the pitch, then a bench player', 'lu.view': 'View line-up', 'lu.auto': 'Automatic', 'lu.manual': 'Custom line-up',
     'rs.kickoff': 'Kick-off', 'rs.throwin': 'Throw-in', 'rs.goalkick': 'Goal kick', 'rs.corner': 'Corner', 'rs.freekick': 'Free kick', 'rs.penalty': 'Penalty',
   };
-  Object.assign(FCK.I18N.de, de);
-  Object.assign(FCK.I18N.en, en);
+
+  // first-start tutorial (tutorial.js)
+  const tutDe = {
+    'tut.title': 'So geht’s!', 'tut.next': 'Weiter', 'tut.skip': 'Überspringen', 'tut.go': 'Los geht’s!',
+    'tut.move.t': 'Laufen', 'tut.move': 'Mit dem Stick (Handy), WASD oder den Pfeiltasten läufst du. Halte Shift oder die Schultertasten zum Sprinten.',
+    'tut.pass.t': 'Passen', 'tut.pass': 'Taste A (Handy: Pass) spielt den Ball zum Mitspieler. Kurz drücken = kurzer Pass, lange halten = weiter Pass. Mit „Steil“ schickst du den Ball in den Lauf.',
+    'tut.shot.t': 'Schießen', 'tut.shot': 'Taste B (Handy: Shot) schießt. Je länger du hältst, desto kräftiger – aber nicht zu lang! Zum Torwart gucken lohnt sich.',
+    'tut.switch.t': 'Spieler wechseln', 'tut.switch': 'Wenn du den Ball nicht hast, wechselst du mit A (oder L auf dem Controller) zum nächsten Spieler am Ball. Beim Verteidigen: B grätscht.',
+    'tut.modes.t': 'Was gibt’s noch?', 'tut.modes': 'Spiele ein Freundschaftsspiel, eine Karriere, den Managermodus, Ultimate Team mit Kartenpacks oder ein Turnier. Alles steht im Hauptmenü – probier es aus!',
+    'tut.again': 'Kurzanleitung ansehen',
+  };
+  const tutEn = {
+    'tut.title': 'How to play', 'tut.next': 'Next', 'tut.skip': 'Skip', 'tut.go': 'Let’s go!',
+    'tut.move.t': 'Running', 'tut.move': 'Use the stick (phone), WASD or the arrow keys to run. Hold Shift or the shoulder buttons to sprint.',
+    'tut.pass.t': 'Passing', 'tut.pass': 'Button A (phone: Pass) plays the ball to a team-mate. A short press is a short pass, hold it for a longer one. “Through” sends the ball into space.',
+    'tut.shot.t': 'Shooting', 'tut.shot': 'Button B (phone: Shot) shoots. The longer you hold, the harder – but don’t overdo it! Look where the keeper is.',
+    'tut.switch.t': 'Switching players', 'tut.switch': 'Without the ball, press A (or L on a controller) to switch to the player nearest the ball. When defending, B slides in for a tackle.',
+    'tut.modes.t': 'What else is there?', 'tut.modes': 'Play a friendly, a career, manager mode, Ultimate Team with card packs, or a tournament. It is all in the main menu – give it a try!',
+    'tut.again': 'Watch the quick guide',
+  };
+  Object.assign(FCK.I18N.de, de, tutDe);
+  Object.assign(FCK.I18N.en, en, tutEn);
 })((globalThis.FCK = globalThis.FCK || {}));

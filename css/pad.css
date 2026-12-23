@@ -48,3 +48,9 @@ html.padhint .modal-wrap { padding-bottom: calc(var(--gut-b) + 58px); }
 .ctl-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 12px; padding: 7px 8px 7px 12px; border: 1px dashed var(--line2); border-radius: 12px; font-size: .9rem; }
 .ctl-line .ctl-t { flex: 1 1 200px; min-width: 0; } .ctl-line .btn { margin-left: auto; } .ctl-h { color: var(--muted); font-size: .8rem; }
 .pad-found .pad-row { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; } .pad-found .ok { color: var(--accent); }
+
+/* first-start tutorial */
+.tutmodal .tut { max-width: 420px; text-align: center; }
+.tutmodal .tut-ic { font-size: 3.4rem; line-height: 1.2; }
+.tutmodal .tut p { margin: 6px 0 10px; line-height: 1.45; }
+.tutmodal .tut-dots { color: var(--accent); letter-spacing: 6px; margin-bottom: 10px; }

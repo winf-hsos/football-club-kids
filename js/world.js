@@ -143,11 +143,24 @@
     const L = FCK.REAL_SQ && !club.custom && !club.mine && World.byId[club.id] && FCK.REAL_SQ[club.name];
     if (!L) return;
     const groups = { GK: L[0], DF: L[1], MF: L[2], FW: L[3] };
+    // market values (FCK.REAL_VAL[club] = [[value in k EUR, age] ...], same order as the names above): strength relative to the club's median value
+    const V = FCK.REAL_VAL && FCK.REAL_VAL[club.name];
+    let med = 0, off = 0;
+    if (V) { const vs = V.filter((x) => x && x[0] > 0).map((x) => x[0]).sort((a, b) => a - b); med = vs.length >= 6 ? vs[vs.length >> 1] : 0; }
     Object.keys(groups).forEach((role) => {
       const names = groups[role] || [];
+      const base = off; off += names.length;
       const ps = squad.filter((p) => p.role === role).sort((a, b) => b.ovr - a.ovr);
       names.forEach((nm, i) => {
         const p = ps[i]; if (!p) return;
+        const val = V && V[base + i];
+        if (med && val && val[0] > 0) {
+          const age = val[1] || p.age || 26;
+          const target = U.clamp(Math.round(club.rating - 2 + U.clamp(1.9 * Math.log2(val[0] / med), -9, 9) + (age <= 21 ? -1.5 : age >= 33 ? 2 : 0)), 35, 95);
+          const d = target - p.ovr;
+          if (d) { Object.keys(p.a).forEach((k) => { if (k !== 'gk' || role === 'GK') p.a[k] = U.clamp(p.a[k] + d, 22, 97); }); p.ovr = target; }
+          if (val[1]) p.age = val[1];
+        }
         const parts = String(nm).trim().split(/\s+/);
         const last = parts.length > 1 ? parts.slice(1).join(' ') : parts[0], first = parts.length > 1 ? parts[0] : '';
         p.name = (first ? first + ' ' : '') + last; p.sname = first ? first[0] + '. ' + last : last; p.last = last; p.real = true;

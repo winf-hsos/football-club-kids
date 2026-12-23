@@ -264,7 +264,7 @@
 
   // ---------------------------------------------------------------- environment (time of day x weather)
   const TOD = {
-    day: { sky: '#6fb4ff', hor: '#d4e8ff', hemiS: '#dcecff', hemiG: '#6d8a58', hemiI: 0.56, sun: '#fff3dc', sunI: 0.62, dir: [0.4, 1, -0.3], stand: 1, flood: 0 },
+    day: { sky: '#6fb4ff', hor: '#d4e8ff', hemiS: '#f2f1ee', hemiG: '#86845f', hemiI: 0.54, sun: '#fff0d6', sunI: 0.7, dir: [0.4, 1, -0.3], stand: 1, flood: 0 },
     evening: { sky: '#3a3470', hor: '#ff9d60', hemiS: '#ffd2aa', hemiG: '#5a4a52', hemiI: 0.56, sun: '#ffa868', sunI: 0.92, dir: [-1.15, 0.55, -0.4], stand: 0.85, flood: 0.4 },
     night: { sky: '#060b20', hor: '#1d2e58', hemiS: '#8aa0d4', hemiG: '#1a2434', hemiI: 0.5, sun: '#ecf3ff', sunI: 0.9, dir: [0.18, 1, 0.12], stand: 0.55, flood: 1 },
   };
@@ -783,7 +783,13 @@
       }
       if (this.celeb > 0.01 && this.carry < 0.5) {
         const pump = Math.sin(t * 12 + this.seed) * 0.25;
-        aL = lerp(aL, 2.7 + pump, this.celeb); aR = lerp(aR, 2.7 - pump, this.celeb); fL = lerp(fL, 0.2, this.celeb); fR = lerp(fR, 0.2, this.celeb); spL = lerp(spL, 0.5, this.celeb); spR = lerp(spR, 0.5, this.celeb);
+        // every player has his own cheer: arms up (most), aeroplane, straight-armed jump, rocking the baby
+        const cv = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3][Math.min(9, Math.floor(this.seed))];
+        let ta = 2.7 + pump, tb = 2.7 - pump, tf = 0.2, ts = 0.5;
+        if (cv === 1) { ta = 0.25; tb = 0.25; tf = 0.1; ts = 1.45; ch.rotation.z += Math.sin(t * 4 + this.seed) * 0.22 * this.celeb; hip.rotation.y += Math.sin(t * 2 + this.seed) * 0.4 * this.celeb; }
+        else if (cv === 2) { ta = 0.05; tb = 0.05; tf = 0.1; ts = 0.3; }
+        else if (cv === 3) { ta = 1.15; tb = 0.95; tf = 1.9; ts = 0.12; ch.rotation.z += Math.sin(t * 3.2 + this.seed) * 0.12 * this.celeb; }
+        aL = lerp(aL, ta, this.celeb); aR = lerp(aR, tb, this.celeb); fL = lerp(fL, tf, this.celeb); fR = lerp(fR, tf, this.celeb); spL = lerp(spL, ts, this.celeb); spR = lerp(spR, ts, this.celeb);
       }
       // dejected after a goal against: head down, hands on the hips
       if (p.sadT > 0 && st !== 'celebrate') {
@@ -1413,9 +1419,9 @@
         const P3 = CAMP[mode] || CAMP.tv;
         fov = P3.fov;
         const th = Math.tan(fov * DEG / 2), pitch = P3.pitch * DEG;
-        const vw = ({ far: 88, mid: 64, near: 48 }[this.zoom] || 64) * P3.k * this.zmS;
+        const vw = (aspect >= 1.2 ? { far: 78, mid: 54, near: 42 } : { far: 88, mid: 64, near: 48 })[this.zoom] || (aspect >= 1.2 ? 54 : 64) * P3.k * this.zmS;
         let d = (vw / 2) / (th * aspect);
-        const dH = (66 * P3.k * this.zmS / 2) * Math.sin(pitch) / th;
+        const dH = ((aspect >= 1.2 ? 58 : 66) * P3.k * this.zmS / 2) * Math.sin(pitch) / th;
         d = Math.max(14, Math.min(d, dH));
         const halfW = d * th * aspect, halfD = (d * th) / Math.sin(pitch);
         const mx = 10, minX = halfW - mx, maxX = L + mx - halfW, minY = halfD - mx, maxY = W + mx - halfD;
