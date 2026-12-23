@@ -783,7 +783,13 @@
       }
       if (this.celeb > 0.01 && this.carry < 0.5) {
         const pump = Math.sin(t * 12 + this.seed) * 0.25;
-        aL = lerp(aL, 2.7 + pump, this.celeb); aR = lerp(aR, 2.7 - pump, this.celeb); fL = lerp(fL, 0.2, this.celeb); fR = lerp(fR, 0.2, this.celeb); spL = lerp(spL, 0.5, this.celeb); spR = lerp(spR, 0.5, this.celeb);
+        // every player has his own cheer: arms up (most), aeroplane, straight-armed jump, rocking the baby
+        const cv = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3][Math.min(9, Math.floor(this.seed))];
+        let ta = 2.7 + pump, tb = 2.7 - pump, tf = 0.2, ts = 0.5;
+        if (cv === 1) { ta = 0.25; tb = 0.25; tf = 0.1; ts = 1.45; ch.rotation.z += Math.sin(t * 4 + this.seed) * 0.22 * this.celeb; hip.rotation.y += Math.sin(t * 2 + this.seed) * 0.4 * this.celeb; }
+        else if (cv === 2) { ta = 0.05; tb = 0.05; tf = 0.1; ts = 0.3; }
+        else if (cv === 3) { ta = 1.15; tb = 0.95; tf = 1.9; ts = 0.12; ch.rotation.z += Math.sin(t * 3.2 + this.seed) * 0.12 * this.celeb; }
+        aL = lerp(aL, ta, this.celeb); aR = lerp(aR, tb, this.celeb); fL = lerp(fL, tf, this.celeb); fR = lerp(fR, tf, this.celeb); spL = lerp(spL, ts, this.celeb); spR = lerp(spR, ts, this.celeb);
       }
       // dejected after a goal against: head down, hands on the hips
       if (p.sadT > 0 && st !== 'celebrate') {

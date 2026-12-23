@@ -165,7 +165,7 @@
         el.appendChild(h('div', { class: 'pcards' },
           mk('kids', '🧒', T('profile.kids'), T('profile.kids.desc')),
           mk('normal', '🎮', T('profile.normal'), T('profile.normal.desc'))));
-        el.appendChild(h('div', { class: 'row center' }, this.btn(T('welcome.go'), () => { S.welcomed = true; FCK.saveSettings(); FCK.Audio.init(); this.stack = []; this.cur = null; this.show('home'); }, 'primary xl')));
+        el.appendChild(h('div', { class: 'row center' }, this.btn(T('welcome.go'), () => { S.welcomed = true; FCK.saveSettings(); FCK.Audio.init(); this.stack = []; this.cur = null; this.show('home'); if (FCK.Tutorial && !S.tutorialSeen) FCK.Tutorial.show(); }, 'primary xl')));
         el.appendChild(h('p', { class: 'fine', text: T('welcome.fine') }));
         el.appendChild(this.buildTag());
       };
@@ -276,6 +276,7 @@
     screen_help() {
       const el = h('div', { class: 'page' });
       el.appendChild(this.header(T('help'), () => this.back()));
+      if (FCK.Tutorial) el.appendChild(h('div', { class: 'row center' }, this.btn(T('tut.again'), () => FCK.Tutorial.show(), 'primary')));
       const k = (a, b) => h('tr', null, h('td', null, h('kbd', { text: a })), h('td', { text: b }));
       const ctl = (title, rows) => h('section', { class: 'card sect' }, h('h3', { text: title }), h('table', { class: 'keys' }, h('tbody', null, rows)));
       const acts = [T('act.pass'), T('act.shot'), T('act.through'), T('act.lob')];
